@@ -1,53 +1,86 @@
-const modal = document.getElementById("campaignModal");
-const saveBtn = document.querySelector(".save");
-const addCampaignBtn = document.getElementById("addCampaignBtn");
-const cancelBtn = document.getElementById("cancelBtn");
+document.addEventListener("DOMContentLoaded", function () {
+  // Elements
+  const addCampaignBtn = document.getElementById('addCampaignBtn');
+  const mikeLink = document.getElementById('mike');
+  const modal = document.getElementById('campaignModal');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const saveBtn = document.querySelector('.save');
+  const manageCampaignPage = document.getElementById('manageCampaignPage');
+  const campaignTableBody = document.getElementById('campaignTableBody');
+  const emptyState = document.querySelector('.empty-state');
 
-addCampaignBtn.onclick = () => (modal.style.display = "flex");
-mike.onclick = () => (modal.style.display = "flex");
-cancelBtn.onclick = () => (modal.style.display = "none");
-window.onclick = (event) => {
-  if (event.target == modal) {
-    modal.style.display = "none";
-  }
-};
-
-// Tabs switching
-document.addEventListener("DOMContentLoaded", () => {
-  const tabs = document.querySelectorAll(".tab");
-  const panes = document.querySelectorAll(".tab-pane");
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      // Remove active from all tabs
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-
-      const target = tab.getAttribute("data-tab");
-
-      panes.forEach((pane) => {
-        if (pane.id === target) {
-          pane.classList.add("active");
-        } else {
-          pane.classList.remove("active");
-        }
-      });
+  // 🔘 Open Modal
+  [addCampaignBtn, mikeLink].forEach(btn => {
+    btn?.addEventListener('click', () => {
+      modal.style.display = 'flex';
     });
   });
-});
 
+  // ❌ Close Modal
+  cancelBtn?.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
 
+  // ✅ Save Campaign
+  saveBtn?.addEventListener('click', () => {
+    const campaignName = document.getElementById('campaignName').value.trim();
+    const campaignType = document.getElementById('campaignType').value;
 
-saveBtn.addEventListener("click", () => {
-  // Get selected radio
-  const selectedStrategy = document.querySelector(
-    'input[name="strategy"]:checked'
-  );
+    if (!campaignName || campaignType === "Campaign Type") {
+      alert("Please fill in all required fields.");
+      return;
+    }
 
-  if (selectedStrategy) {
-    alert("You selected: " + selectedStrategy.value);
-    // Later: send to database / save somewhere
-  } else {
-    alert("Please select a strategy before saving!");
-  }
+    const newRow = document.createElement('tr');
+    newRow.innerHTML = `
+      <td>${campaignName}</td>
+      <td>${campaignType}</td>
+      <td class="status-ongoing">Ongoing</td>
+    `;
+    campaignTableBody.appendChild(newRow);
+
+    // Hide modal and show manage section
+    modal.style.display = 'none';
+    manageCampaignPage.style.display = 'block';
+    if (emptyState) emptyState.style.display = 'none';
+
+    // Reset form
+    document.getElementById('campaignName').value = '';
+    document.getElementById('campaignType').value = 'Campaign Type';
+    document.getElementById('startDate').value = '';
+    document.getElementById('endDate').value = '';
+    document.getElementById('state').value = 'State';
+    document.getElementById('lga').value = 'LGA';
+    document.getElementById('ward').value = 'Ward';
+    const strategyRadios = document.querySelectorAll('input[name="strategy"]');
+    strategyRadios.forEach(radio => radio.checked = false);
+  });
+
+  // ⭐ TAB SWITCHING LOGIC (Location / Strategy)
+  const tabs = document.querySelectorAll('.tab');
+  const panes = document.querySelectorAll('.tab-pane');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function () {
+      const targetId = tab.getAttribute('data-tab');
+
+      // Remove active class from all tabs/panes
+      tabs.forEach(t => t.classList.remove('active'));
+      panes.forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none';
+      });
+
+      // Add active class to selected tab and pane
+      tab.classList.add('active');
+      const targetPane = document.getElementById(targetId);
+      if (targetPane) {
+        targetPane.classList.add('active');
+        targetPane.style.display = 'block';
+      }
+    });
+  });
+
+  // 👇 Optionally: Show the first pane by default
+  document.querySelector('.tab.active')?.click();
 });

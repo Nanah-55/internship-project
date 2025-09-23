@@ -59,7 +59,7 @@
 
     /* ===== Modal Styles ===== */
     .modal {
-      display: none; /* hidden by default */
+      
       position: fixed;
       z-index: 1000;
       left: 0; top: 0;
@@ -218,4 +218,33 @@
 
 
 
-   
+    /* ===== Modal Styles ===== */
+    #modals {
+      body {
+      background-color: #f8f9fa;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    .table th, .table td {
+      vertical-align: middle;
+    }
+    .status-ongoing {
+      color: orange;
+      font-weight: bold;
+    }
+    .status-completed {
+      color: green;
+      font-weight: bold;
+    }
+    .status-failed {
+      color: red;
+      font-weight: bold;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+  }
